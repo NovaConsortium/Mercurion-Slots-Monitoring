@@ -18,7 +18,7 @@ export default {
         const validatorAddress = interaction.options.getString('validator');
 
         console.log(validatorAddress);
-        let info = await fetch(`https://api.thevalidators.io/validators/list?network=mainnet&select=voteId,validatorId,svName,keybaseUsername,iconUrl,name,nodeVersion&vote_id=${validatorAddress}`);
+        let info = await fetch(`https://api.validators.svt.one/validators/list?network=mainnet&select=voteId,validatorId,svName,keybaseUsername,iconUrl,name,nodeVersion&vote_id=${validatorAddress}`);
         info = await info.json();
         info = info.data[0];
 

@@ -2,7 +2,7 @@ let mainnetList = [];
 
 export async function loadValidatorLists() {
     try {
-        const mainnetValidatorList = await fetch(`https://api.thevalidators.io/validators/list?network=mainnet&select=voteId,validatorId,totalStake,iconUrl,name,nodeVersion,details,network`).then(res => res.json());
+        const mainnetValidatorList = await fetch(`https://api.validators.svt.one/validators/list?network=mainnet&select=voteId,validatorId,totalStake,iconUrl,name,nodeVersion,details,network`).then(res => res.json());
         mainnetList = (mainnetValidatorList.data || []).filter(item => item.name !== null);
         console.log(`✅ Loaded ${mainnetList.length} validators from API`);
     } catch (error) {

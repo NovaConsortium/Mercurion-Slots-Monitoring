@@ -3,6 +3,14 @@ import fs from 'fs';
 import mongoose from 'mongoose';
 import { main } from './monitor.js';
 
+// Registered before anything runs so no stray error kills the bot; they log and keep going.
+process.on("unhandledRejection", (reason, p) => {
+    console.log("Unhandled Rejection/Catch", reason, p);
+});
+process.on("uncaughtException", (err, origin) => {
+    console.log("Uncaught Exception/Catch", err, origin);
+});
+
 const client = new Client({ intents: [GatewayIntentBits.Guilds] });
 client.slashCommands = new Collection();
 
@@ -58,13 +66,6 @@ async function startBot() {
     }
 
     await main();
-
-    process.on("unhandledRejection", (reason, p) => {
-        console.log("Unhandled Rejection/Catch", reason, p);
-    });
-    process.on("uncaughtException", (err, origin) => {
-        console.log("Uncaught Exception/Catch", err, origin);
-    });
 }
 
 startBot();

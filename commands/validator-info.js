@@ -24,7 +24,7 @@ export default {
             return interaction.reply({ content: `**Invalid validator vote address provided.**`, ephemeral: true });
         }
 
-        let validatorData = await fetch(`https://www.validators.app/api/v1/validators/mainnet/novaeuhY2JH2WHhc9KVTHDx2cyJZdXJC6faf4CtARZn.json?with_history=true`, {
+        let validatorData = await fetch(`https://www.validators.app/api/v1/validators/mainnet/${validatorAddress}.json?with_history=true`, {
             headers: {
                 'Token': process.env.validatorsAppApi
             }
